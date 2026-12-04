@@ -1,7 +1,44 @@
-﻿@page "/inicio"
+﻿@page "/"
+@using System.Net
+@using RolES.Frontend.Components.Shared
+@using RolES.Frontend.Modelos
+@inject HttpClient Http
 
 <PageTitle>Home</PageTitle>
 
-<h1>Hello, world!</h1>
+<section id="secao-destaque" class="d-flex flex-column align-items-center justify-content-center min-vh-100 text-center">
+    <div id="carrosselDestaque" class="carroussel slide mb-4">
+        <div class="carroussel-inner">
+            <div class="carroussel-item active">
+                <img src="https://placehold.co/1680x720.png" class="d-block w-100" alt="imagem de teste"/>
+            </div>
+        </div>
+    </div>
+    <h1 class="text-bg-dark">Festival do Caranguejo!!</h1>
+    <p>Praça Encontro das águas - Parque Jacaraípr, Serra</p>
+</section>
 
-Welcome to your new app.
+<section id="secao-eventos" class="min-vh-100 p-2 bg-danger">
+    
+    <h2 id="titulosecaoeventos" class="mb-2">Eventos Gerais</h2>
+
+    <div id="colunaEventos" class="row row-cols-1-lg-4 g-3 ">
+        @foreach (var evento in _eventos)
+        {
+            <div class="col">
+                <Card Titulo="@evento.Titulo" Local="@evento.Logradouro"/>
+            </div>
+        }
+    </div>
+</section>
+
+@code
+{
+    private List<EventoDto>? _eventos = [];
+    protected async override Task OnInitializedAsync()
+    {
+        _eventos = await Http.GetFromJsonAsync<List<EventoDto>>("/eventos");
+    }
+
+}
+
